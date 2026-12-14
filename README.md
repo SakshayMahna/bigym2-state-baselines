@@ -17,6 +17,22 @@ of task-object state read from the simulator. Training runs on a laptop
 > cameras, so BiGym 2.0's runner marks them as protocol violations and they
 > are reported here only as state-based reference points.
 
+## Baselines
+
+Scored on BiGym 2.0's 100 official evaluation seeds (620000–620099), one
+episode each, with the checkpoint fixed in advance (no selection on these seeds).
+
+| Task | Checkpoint | Training | Success (100 official seeds) | Falls |
+|---|---|---|---|---|
+| `reach_target_dual` | `runs/quick`, 5k steps | 12 min | **54%** | 0 |
+| `pick_box` | `runs/pick_box/stable10k`, final (10k steps, EMA + cosine decay) | 25 min | **29%** (95% CI 21–39%) | 0 |
+
+<p align="center">
+  <img src="docs/pick_box_state_act.gif" width="400" alt="State-based ACT on pick_box: the G1 squats, squeezes the box off the side table, turns and sets it on the counter">
+  <br>
+  <sub><code>pick_box</code>, official seed 620000, 2× speed. Success and failure side by side, in real time: <a href="docs/pick_box_state_act.mp4">docs/pick_box_state_act.mp4</a></sub>
+</p>
+
 ## Repository layout
 
 ```
@@ -28,7 +44,9 @@ of task-object state read from the simulator. Training runs on a laptop
 │   ├── check_pick_box.py   checks for pick_box (no policy needed)
 │   ├── analyse.py          reach_target_dual: score runs on practice seeds
 │   ├── record.py           reach_target_dual: record a success and a failure
+│   ├── record_pick_box.py  pick_box: record an official success and failure (third-person camera)
 │   └── runs/               result JSONs (checkpoints and videos are not versioned)
+├── docs/                   README video
 ├── BiGym2/                 submodule: BiGym 2.0, pinned to db8c137
 └── lerobot/                submodule: LeRobot v0.6.1 (7e241bd)
 ```
@@ -151,6 +169,15 @@ Training and validation L1 end almost equal (0.131 and 0.133), against
 37–45 s on average. Grasps that never lift the box remain the most common
 failure.
 
+**Official seeds** (the baseline): the final 10k checkpoint of
+`stable10k`, chosen before scoring, succeeds in **29/100** episodes (95%
+Wilson interval 21–39%), consistent with its 25% on the practice seeds. All 71
+failures are timeouts with no falls; successful episodes take 41 s on average
+(2,045 steps). Result: `runs/pick_box/stable10k/step_10000_official.json`.
+The 100 seeds were run in 4 parallel shards using the official runner's
+per-episode procedure; seed 620000 gives the same outcome and length (success,
+1,780 steps) under `bigym.loco.eval.evaluate` itself.
+
 ## Reproducing
 
 ```bash
@@ -166,7 +193,13 @@ uv run python check_pick_box.py
 uv run python pick_box.py --steps 10000 --save-every 2500 --out runs/pick_box/short
 uv run python pick_box.py --steps 10000 --save-every 2500 --ema-decay 0.999 --cosine --out runs/pick_box/stable10k
 uv run python pick_box.py --load runs/pick_box/stable10k/step_7500.pt --episodes 20
-uv run --with imageio-ffmpeg python pick_box.py --load runs/pick_box/short/step_7500.pt --episodes 1 --video
+
+# pick_box baseline on the 100 official seeds (4 shards in parallel, then merge)
+for k in 0 1 2 3; do
+  uv run python pick_box.py --load runs/pick_box/stable10k/step_10000.pt --official --shard $k/4 &
+done; wait
+uv run python pick_box.py --load runs/pick_box/stable10k/step_10000.pt --merge
+uv run --with imageio-ffmpeg python record_pick_box.py runs/pick_box/stable10k/step_10000.pt --out ../docs/pick_box_state_act
 ```
 
 ## Notes
@@ -180,9 +213,13 @@ uv run --with imageio-ffmpeg python pick_box.py --load runs/pick_box/short/step_
   comparable with Linux statistically, not bit for bit. `check_pick_box.py`
   therefore checks the inputs on posed recorded frames, and on replays only
   before contact.
-- **Evaluation.** `state_act.py` scores with BiGym 2.0's official runner;
-  `pick_box.py` scores on practice seeds with its own loop (same reset, success
-  and fall checks).
+- **Evaluation.** `state_act.py` scores with BiGym 2.0's official runner.
+  `pick_box.py` scores practice seeds (10000+) for development and, with
+  `--official`, the official seeds using the runner's per-episode procedure,
+  split into shards so they can run in parallel.
+- **Video.** `record_pick_box.py` replays episodes from the official result
+  file; on the same machine the replays reproduce the scored outcomes exactly.
+  The GIF is cut from the MP4 with ffmpeg (every 5th frame at 10 fps).
 
 ## Acknowledgements
 

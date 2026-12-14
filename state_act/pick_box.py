@@ -39,6 +39,7 @@ import torch
 
 from bigym.loco import make
 from bigym.loco.eval import is_success
+from bigym.loco.eval.protocol import eval_seeds
 from bigym.utils.physics_utils import get_colliders
 from state_act import ACTION, CHUNK, ENV, STATE, build_batches, build_policy, train
 
@@ -230,6 +231,47 @@ def summarise(rows: list[dict]) -> dict:
     }
 
 
+def official(live: LivePolicy, env, shard: int, shards: int, episodes: int = 100) -> list[dict]:
+    """One shard of BiGym 2.0's official evaluation block.
+
+    The seeds are the official ones (``eval_seeds``: 620000 + i) and every episode runs
+    exactly as in ``bigym.loco.eval.evaluate``: policy reset, seeded env reset, step until
+    the episode ends, then ``is_success``, ``episode_fell`` and ``episode_termination``.
+    Shards split the seeds round-robin so several processes can run in parallel; merge
+    them with ``--merge``.
+    """
+    rows = []
+    for index, seed in list(enumerate(eval_seeds(episodes)))[shard::shards]:
+        live.reset()
+        ts, length, reward = env.reset(seed=seed), 0, 0.0
+        while not ts.last():
+            ts = env.step(live(ts))
+            reward += float(ts.reward or 0.0)
+            length += 1
+        rows.append({"episode": index, "seed": int(seed), "success": int(is_success(env)), "length": length,
+                     "reward": reward, "termination": env.episode_termination(), "fell": int(env.episode_fell())})
+        print(f"  official seed {seed}: {'SUCCESS' if rows[-1]['success'] else 'fail'} in {length} steps "
+              f"({rows[-1]['termination']})", flush=True)
+    return rows
+
+
+def merge_official(checkpoint: Path) -> dict:
+    """Combine ``<checkpoint>_official_shard*.json`` into ``<checkpoint>_official.json``."""
+    parts = sorted(checkpoint.parent.glob(f"{checkpoint.stem}_official_shard*.json"))
+    rows = sorted((r for part in parts for r in json.loads(part.read_text())["rows"]), key=lambda r: r["episode"])
+    assert [r["episode"] for r in rows] == list(range(len(rows))), "missing or duplicate episodes"
+    ends = [r["termination"] for r in rows]
+    result = {
+        "task": TASK, "method": "state-act", "checkpoint": str(checkpoint), "seeds": "official (eval_seeds)",
+        "episodes": len(rows), "success_rate": sum(r["success"] for r in rows) / len(rows),
+        "falls": sum(r["fell"] for r in rows), "terminations": {e: ends.count(e) for e in sorted(set(ends))},
+        "mean_success_length": float(np.mean([r["length"] for r in rows if r["success"]] or [np.nan])),
+        "rows": rows,
+    }
+    (checkpoint.parent / f"{checkpoint.stem}_official.json").write_text(json.dumps(result, indent=1))
+    return result
+
+
 def load_checkpoint(path: Path, env) -> LivePolicy:
     saved = torch.load(path, map_location="cpu", weights_only=False)
     a = saved["args"]
@@ -257,9 +299,28 @@ def main():
     p.add_argument("--video", action="store_true", help="record the first practice episode")
     p.add_argument("--ema-decay", type=float, default=0.0, help="keep and use EMA weights (e.g. 0.999); 0 = off")
     p.add_argument("--cosine", action="store_true", help="decay the learning rate to 0 over --steps")
+    p.add_argument("--official", action="store_true", help="with --load: score on the 100 official seeds")
+    p.add_argument("--shard", default="0/1", help="with --official: run shard k of n (e.g. 2/4)")
+    p.add_argument("--merge", action="store_true", help="with --load: merge the official shards")
     args = p.parse_args()
     torch.manual_seed(args.seed)
+
+    if args.load and args.merge:
+        r = merge_official(args.load)
+        print(json.dumps({k: v for k, v in r.items() if k != "rows"}, indent=1))
+        return
+
     env = make_env()
+
+    if args.load and args.official:
+        k, n = map(int, args.shard.split("/"))
+        live = load_checkpoint(args.load, env)
+        rows = official(live, env, k, n)
+        out = args.load.parent / f"{args.load.stem}_official_shard{k}of{n}.json"
+        out.write_text(json.dumps({"checkpoint": str(args.load), "shard": args.shard, "rows": rows}, indent=1))
+        print(f"shard {args.shard}: {sum(r['success'] for r in rows)}/{len(rows)} succeed, saved {out}")
+        env.close()
+        return
 
     if args.load:
         live = load_checkpoint(args.load, env)

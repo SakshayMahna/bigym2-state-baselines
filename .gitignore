@@ -6,6 +6,7 @@ __pycache__/
 # Large training artefacts (kept locally; not versioned)
 *.pt
 *.mp4
+!docs/*.mp4
 
 # Reference papers (not redistributed)
 papers/

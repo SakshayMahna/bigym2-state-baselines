@@ -1,0 +1,231 @@
+{
+ "checkpoint": "runs/pick_box/stable10k/step_10000.pt",
+ "shard": "0/4",
+ "rows": [
+  {
+   "episode": 0,
+   "seed": 620000,
+   "success": 1,
+   "length": 1780,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 4,
+   "seed": 620004,
+   "success": 0,
+   "length": 4400,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 8,
+   "seed": 620008,
+   "success": 0,
+   "length": 4400,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 12,
+   "seed": 620012,
+   "success": 1,
+   "length": 1799,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 16,
+   "seed": 620016,
+   "success": 0,
+   "length": 4400,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 20,
+   "seed": 620020,
+   "success": 0,
+   "length": 4400,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 24,
+   "seed": 620024,
+   "success": 0,
+   "length": 4400,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 28,
+   "seed": 620028,
+   "success": 0,
+   "length": 4400,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 32,
+   "seed": 620032,
+   "success": 0,
+   "length": 4400,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 36,
+   "seed": 620036,
+   "success": 0,
+   "length": 4400,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 40,
+   "seed": 620040,
+   "success": 0,
+   "length": 4400,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 44,
+   "seed": 620044,
+   "success": 1,
+   "length": 1863,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 48,
+   "seed": 620048,
+   "success": 1,
+   "length": 1549,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 52,
+   "seed": 620052,
+   "success": 1,
+   "length": 2815,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 56,
+   "seed": 620056,
+   "success": 0,
+   "length": 4400,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 60,
+   "seed": 620060,
+   "success": 0,
+   "length": 4400,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 64,
+   "seed": 620064,
+   "success": 1,
+   "length": 1789,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 68,
+   "seed": 620068,
+   "success": 0,
+   "length": 4400,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 72,
+   "seed": 620072,
+   "success": 1,
+   "length": 1918,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 76,
+   "seed": 620076,
+   "success": 0,
+   "length": 4400,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 80,
+   "seed": 620080,
+   "success": 0,
+   "length": 4400,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 84,
+   "seed": 620084,
+   "success": 1,
+   "length": 2570,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 88,
+   "seed": 620088,
+   "success": 0,
+   "length": 4400,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 92,
+   "seed": 620092,
+   "success": 0,
+   "length": 4400,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 96,
+   "seed": 620096,
+   "success": 1,
+   "length": 3132,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  }
+ ]
+}
