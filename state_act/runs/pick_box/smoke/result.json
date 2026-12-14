@@ -1,0 +1,63 @@
+{
+ "task": "pick_box",
+ "steps": 1000,
+ "train_seconds": 176.43270707130432,
+ "history": [
+  {
+   "step": 500,
+   "train_l1": 0.3032588510811329,
+   "val_l1": 0.18504644423766048,
+   "kl": 0.06509861350059509
+  },
+  {
+   "step": 1000,
+   "train_l1": 0.21897425737977028,
+   "val_l1": 0.17502386375781423,
+   "kl": 0.01806587539613247
+  }
+ ],
+ "val_seeds": [
+  26,
+  39,
+  71,
+  113,
+  141,
+  168
+ ],
+ "practice": {
+  "episodes": 3,
+  "success_rate": 0.0,
+  "falls": 0,
+  "lifted_over_5cm": 1
+ },
+ "rows": [
+  {
+   "seed": 10000,
+   "success": false,
+   "fell": false,
+   "steps": 4400,
+   "max_lift_cm": 4.1,
+   "box_to_counter_xy_cm": 95.6,
+   "box_above_counter_cm": -10.9
+  },
+  {
+   "seed": 10001,
+   "success": false,
+   "fell": false,
+   "steps": 4400,
+   "max_lift_cm": 0.1,
+   "box_to_counter_xy_cm": 99.4,
+   "box_above_counter_cm": -8.4
+  },
+  {
+   "seed": 10002,
+   "success": false,
+   "fell": false,
+   "steps": 4400,
+   "max_lift_cm": 17.6,
+   "box_to_counter_xy_cm": 69.5,
+   "box_above_counter_cm": -4.1
+  }
+ ],
+ "test_seconds": 119.95830416679382
+}

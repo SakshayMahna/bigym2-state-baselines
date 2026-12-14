@@ -1,0 +1,1115 @@
+{
+ "task": "reach_target_dual",
+ "method": "state-act",
+ "episodes": 100,
+ "success_rate": 0.54,
+ "episode_rewards": [
+  0.0,
+  1.0,
+  1.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  0.0,
+  1.0,
+  1.0,
+  0.0,
+  0.0,
+  0.0,
+  1.0,
+  1.0,
+  0.0,
+  0.0,
+  0.0,
+  1.0,
+  1.0,
+  1.0,
+  0.0,
+  1.0,
+  0.0,
+  0.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  0.0,
+  0.0,
+  0.0,
+  1.0,
+  0.0,
+  1.0,
+  0.0,
+  0.0,
+  0.0,
+  1.0,
+  1.0,
+  0.0,
+  1.0,
+  0.0,
+  1.0,
+  0.0,
+  1.0,
+  0.0,
+  0.0,
+  0.0,
+  1.0,
+  0.0,
+  0.0,
+  1.0,
+  0.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  0.0,
+  0.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  0.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  0.0,
+  0.0,
+  0.0,
+  1.0,
+  1.0,
+  0.0,
+  1.0,
+  1.0,
+  1.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  1.0,
+  1.0,
+  0.0,
+  0.0,
+  0.0,
+  1.0,
+  1.0,
+  0.0
+ ],
+ "episode_records": [
+  {
+   "episode": 0,
+   "seed": 620000,
+   "success": 0,
+   "length": 700,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 1,
+   "seed": 620001,
+   "success": 1,
+   "length": 240,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 2,
+   "seed": 620002,
+   "success": 1,
+   "length": 170,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 3,
+   "seed": 620003,
+   "success": 0,
+   "length": 700,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 4,
+   "seed": 620004,
+   "success": 0,
+   "length": 700,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 5,
+   "seed": 620005,
+   "success": 0,
+   "length": 700,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 6,
+   "seed": 620006,
+   "success": 0,
+   "length": 700,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 7,
+   "seed": 620007,
+   "success": 1,
+   "length": 182,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 8,
+   "seed": 620008,
+   "success": 1,
+   "length": 205,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 9,
+   "seed": 620009,
+   "success": 1,
+   "length": 170,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 10,
+   "seed": 620010,
+   "success": 1,
+   "length": 225,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 11,
+   "seed": 620011,
+   "success": 1,
+   "length": 237,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 12,
+   "seed": 620012,
+   "success": 0,
+   "length": 700,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 13,
+   "seed": 620013,
+   "success": 1,
+   "length": 197,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 14,
+   "seed": 620014,
+   "success": 1,
+   "length": 173,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 15,
+   "seed": 620015,
+   "success": 0,
+   "length": 700,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 16,
+   "seed": 620016,
+   "success": 0,
+   "length": 700,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 17,
+   "seed": 620017,
+   "success": 0,
+   "length": 700,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 18,
+   "seed": 620018,
+   "success": 1,
+   "length": 230,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 19,
+   "seed": 620019,
+   "success": 1,
+   "length": 174,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 20,
+   "seed": 620020,
+   "success": 0,
+   "length": 700,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 21,
+   "seed": 620021,
+   "success": 0,
+   "length": 700,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 22,
+   "seed": 620022,
+   "success": 0,
+   "length": 700,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 23,
+   "seed": 620023,
+   "success": 1,
+   "length": 187,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 24,
+   "seed": 620024,
+   "success": 1,
+   "length": 195,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 25,
+   "seed": 620025,
+   "success": 1,
+   "length": 217,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 26,
+   "seed": 620026,
+   "success": 0,
+   "length": 700,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 27,
+   "seed": 620027,
+   "success": 1,
+   "length": 197,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 28,
+   "seed": 620028,
+   "success": 0,
+   "length": 700,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 29,
+   "seed": 620029,
+   "success": 0,
+   "length": 700,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 30,
+   "seed": 620030,
+   "success": 1,
+   "length": 164,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 31,
+   "seed": 620031,
+   "success": 1,
+   "length": 193,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 32,
+   "seed": 620032,
+   "success": 1,
+   "length": 187,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 33,
+   "seed": 620033,
+   "success": 1,
+   "length": 197,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 34,
+   "seed": 620034,
+   "success": 0,
+   "length": 700,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 35,
+   "seed": 620035,
+   "success": 0,
+   "length": 700,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 36,
+   "seed": 620036,
+   "success": 0,
+   "length": 700,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 37,
+   "seed": 620037,
+   "success": 1,
+   "length": 171,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 38,
+   "seed": 620038,
+   "success": 0,
+   "length": 700,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 39,
+   "seed": 620039,
+   "success": 1,
+   "length": 240,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 40,
+   "seed": 620040,
+   "success": 0,
+   "length": 700,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 41,
+   "seed": 620041,
+   "success": 0,
+   "length": 700,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 42,
+   "seed": 620042,
+   "success": 0,
+   "length": 700,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 43,
+   "seed": 620043,
+   "success": 1,
+   "length": 189,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 44,
+   "seed": 620044,
+   "success": 1,
+   "length": 180,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 45,
+   "seed": 620045,
+   "success": 0,
+   "length": 700,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 46,
+   "seed": 620046,
+   "success": 1,
+   "length": 173,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 47,
+   "seed": 620047,
+   "success": 0,
+   "length": 700,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 48,
+   "seed": 620048,
+   "success": 1,
+   "length": 178,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 49,
+   "seed": 620049,
+   "success": 0,
+   "length": 700,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 50,
+   "seed": 620050,
+   "success": 1,
+   "length": 223,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 51,
+   "seed": 620051,
+   "success": 0,
+   "length": 700,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 52,
+   "seed": 620052,
+   "success": 0,
+   "length": 700,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 53,
+   "seed": 620053,
+   "success": 0,
+   "length": 700,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 54,
+   "seed": 620054,
+   "success": 1,
+   "length": 186,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 55,
+   "seed": 620055,
+   "success": 0,
+   "length": 700,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 56,
+   "seed": 620056,
+   "success": 0,
+   "length": 700,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 57,
+   "seed": 620057,
+   "success": 1,
+   "length": 171,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 58,
+   "seed": 620058,
+   "success": 0,
+   "length": 700,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 59,
+   "seed": 620059,
+   "success": 1,
+   "length": 176,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 60,
+   "seed": 620060,
+   "success": 1,
+   "length": 177,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 61,
+   "seed": 620061,
+   "success": 1,
+   "length": 175,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 62,
+   "seed": 620062,
+   "success": 1,
+   "length": 181,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 63,
+   "seed": 620063,
+   "success": 1,
+   "length": 365,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 64,
+   "seed": 620064,
+   "success": 1,
+   "length": 194,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 65,
+   "seed": 620065,
+   "success": 1,
+   "length": 203,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 66,
+   "seed": 620066,
+   "success": 0,
+   "length": 700,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 67,
+   "seed": 620067,
+   "success": 0,
+   "length": 700,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 68,
+   "seed": 620068,
+   "success": 1,
+   "length": 243,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 69,
+   "seed": 620069,
+   "success": 1,
+   "length": 193,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 70,
+   "seed": 620070,
+   "success": 1,
+   "length": 192,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 71,
+   "seed": 620071,
+   "success": 1,
+   "length": 216,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 72,
+   "seed": 620072,
+   "success": 1,
+   "length": 179,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 73,
+   "seed": 620073,
+   "success": 0,
+   "length": 700,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 74,
+   "seed": 620074,
+   "success": 1,
+   "length": 300,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 75,
+   "seed": 620075,
+   "success": 1,
+   "length": 270,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 76,
+   "seed": 620076,
+   "success": 1,
+   "length": 212,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 77,
+   "seed": 620077,
+   "success": 1,
+   "length": 177,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 78,
+   "seed": 620078,
+   "success": 1,
+   "length": 170,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 79,
+   "seed": 620079,
+   "success": 0,
+   "length": 700,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 80,
+   "seed": 620080,
+   "success": 0,
+   "length": 700,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 81,
+   "seed": 620081,
+   "success": 0,
+   "length": 700,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 82,
+   "seed": 620082,
+   "success": 1,
+   "length": 170,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 83,
+   "seed": 620083,
+   "success": 1,
+   "length": 338,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 84,
+   "seed": 620084,
+   "success": 0,
+   "length": 700,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 85,
+   "seed": 620085,
+   "success": 1,
+   "length": 290,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 86,
+   "seed": 620086,
+   "success": 1,
+   "length": 197,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 87,
+   "seed": 620087,
+   "success": 1,
+   "length": 201,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 88,
+   "seed": 620088,
+   "success": 0,
+   "length": 700,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 89,
+   "seed": 620089,
+   "success": 0,
+   "length": 700,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 90,
+   "seed": 620090,
+   "success": 0,
+   "length": 700,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 91,
+   "seed": 620091,
+   "success": 0,
+   "length": 700,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 92,
+   "seed": 620092,
+   "success": 1,
+   "length": 160,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 93,
+   "seed": 620093,
+   "success": 1,
+   "length": 174,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 94,
+   "seed": 620094,
+   "success": 0,
+   "length": 700,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 95,
+   "seed": 620095,
+   "success": 0,
+   "length": 700,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 96,
+   "seed": 620096,
+   "success": 0,
+   "length": 700,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  },
+  {
+   "episode": 97,
+   "seed": 620097,
+   "success": 1,
+   "length": 174,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 98,
+   "seed": 620098,
+   "success": 1,
+   "length": 192,
+   "reward": 1.0,
+   "termination": "success",
+   "fell": 0
+  },
+  {
+   "episode": 99,
+   "seed": 620099,
+   "success": 0,
+   "length": 700,
+   "reward": 0.0,
+   "termination": "timeout",
+   "fell": 0
+  }
+ ],
+ "substrate": {
+  "substrate_version": "bigym2-mj381-v1",
+  "mujoco_version": "3.8.1",
+  "task": "reach_target_dual",
+  "initialization_profile": "upstream",
+  "robot_model": "g1_dex1",
+  "lowerbody_backend": "groot_wbc_g1",
+  "success_hold_seconds": 1.0,
+  "lowerbody_base_action_mode": "lowerbody_cmd",
+  "lowerbody_init_stance": "keyframe",
+  "lowerbody_pitch_cmd": false,
+  "g1_passive_base_tilt": true,
+  "control_step_seconds": 0.02,
+  "lowerbody_checkpoint": null,
+  "lowerbody_weights": {
+   "GR00T-WholeBodyControl-Balance.onnx": "f645da599d4ca3d29ed273c8f4712620bb680d34977469ca3aeabe5bb9631c18",
+   "GR00T-WholeBodyControl-Walk.onnx": "7c82255b6905ffcc4468fa7f8ddcf7b70db168cf1042107ccab887cb6a8e5407"
+  },
+  "reset_warmup_steps": 200,
+  "reach_tolerance": 0.05,
+  "compiled_model_sha256": "c88dac2f068b042ade3d3480d1c6adcf21a8f63636e9faa79b1955e8bf4d8bb8",
+  "bigym_version": "1.0.0",
+  "bigym_git_sha": "db8c13793519",
+  "episode_length": 7000,
+  "demo_down_sample_rate": 10,
+  "action_representation": "absolute",
+  "upper_delta_scale_rad": null,
+  "action_dim": 20,
+  "low_dim_component_slices": {
+   "proprioception": [
+    0,
+    44
+   ],
+   "proprioception_grippers": [
+    44,
+    46
+   ],
+   "proprioception_floating_base": [
+    46,
+    50
+   ]
+  },
+  "solver": 2,
+  "contact_signature": "9e29b4d09d5af877"
+ },
+ "env_config": {
+  "robot_model": "g1_dex1",
+  "controller": {
+   "backend": "groot_wbc_g1",
+   "base_action_mode": "lowerbody_cmd",
+   "pitch_command": false,
+   "reset_warmup_steps": 200,
+   "deterministic_reset": true,
+   "init_stance": "keyframe",
+   "passive_base_tilt": true,
+   "default_height_cmd": 0.74,
+   "init_pelvis_z": 0.74,
+   "height_cmd_min": null,
+   "height_cmd_max": null,
+   "pitch_cmd_min": null,
+   "pitch_cmd_max": null,
+   "default_pitch_cmd": 0.0,
+   "cmd_clip": 1.0,
+   "wz_clip": 1.0,
+   "use_height_cmd": true,
+   "skyhook_kp": 0.0,
+   "skyhook_damping": 0.0,
+   "model_path": null
+  },
+  "episode_length": 7000,
+  "demo_down_sample_rate": 10,
+  "success_hold_seconds": 1.0,
+  "reach_tolerance": 0.05,
+  "initialization_profile": "upstream",
+  "enable_all_floating_dof": true,
+  "control_pelvis": true,
+  "action_mode": "absolute",
+  "camera_keys": [],
+  "camera_shape": [
+   84,
+   84
+  ],
+  "state_keys": [
+   "proprioception",
+   "proprioception_grippers",
+   "proprioception_floating_base"
+  ],
+  "event_reward_shaping_enabled": false,
+  "event_reward_progress_scale": 0.0,
+  "event_reward_holding_bonus": 0.0,
+  "event_reward_lift_bonus": 0.0,
+  "event_reward_target_bonus": 0.0,
+  "wholebody": null,
+  "frame_stack": 1,
+  "normalize_low_dim_obs": false,
+  "action_representation": "absolute",
+  "upper_delta_scale_rad": null,
+  "event_progress_enabled": false,
+  "render_mode": "rgb_array"
+ },
+ "protocol_violations": [
+  "camera_keys: official ('head', 'right_wrist', 'left_wrist'), env ()"
+ ],
+ "train_seconds": 743.7010979652405,
+ "test_seconds": 158.5491373538971
+}

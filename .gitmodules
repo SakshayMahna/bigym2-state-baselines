@@ -1,0 +1,6 @@
+[submodule "BiGym2"]
+	path = BiGym2
+	url = https://github.com/SakshayMahna/BiGym2.git
+[submodule "lerobot"]
+	path = lerobot
+	url = https://github.com/huggingface/lerobot.git

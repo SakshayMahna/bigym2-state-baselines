@@ -1,0 +1,13 @@
+# Python / environments
+__pycache__/
+*.pyc
+.venv/
+
+# Large training artefacts (kept locally; not versioned)
+*.pt
+*.mp4
+
+# Reference papers (not redistributed)
+papers/
+
+.DS_Store

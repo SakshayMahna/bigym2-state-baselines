@@ -1,0 +1,13 @@
+[project]
+name = "state-act"
+version = "0.1.0"
+description = "Image-free ACT on BiGym 2.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["bigym", "lerobot", "mujoco==3.8.1"]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+bigym = { path = "../BiGym2", editable = true }
+lerobot = { path = "../lerobot", editable = true }
