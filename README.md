@@ -132,8 +132,24 @@ Observations:
 For reference, BiGym 2.0 reports 61 ± 4% for image-based ACT on this task
 (width 512, 101k updates, mean of the last five checkpoints at 100 episodes each).
 
-A 10k-step run with EMA weights (0.999) and cosine learning-rate decay is in
-progress; its results will be added here.
+`runs/pick_box/stable10k`: the same run (same steps, training seed,
+validation split and practice seeds) with **EMA weights (decay 0.999) and
+cosine learning-rate decay** to 0. Checkpoints and evaluation use the EMA
+weights. 25.2 min of training.
+
+| Checkpoint | Validation L1 | Success (20 practice seeds) | Never lifted | Lifted, then lost | Short run, same checkpoint |
+|---|---|---|---|---|---|
+| 2,500 | 0.167 | 0% | 11 | 9 | 10% |
+| 5,000 | 0.139 | 30% | 10 | 4 | 5% |
+| 7,500 | 0.134 | **40%** | 9 | 3 | 25% |
+| 10,000 | 0.133 | 25% | 8 | 7 | 5% |
+
+Over the 5k–10k checkpoints, the stabilised run succeeds in 19/60 episodes
+against 7/60 for the short run (two-sided Fisher exact test, p = 0.014).
+Training and validation L1 end almost equal (0.131 and 0.133), against
+0.114 and 0.131 without the learning-rate decay. Successful episodes take
+37–45 s on average. Grasps that never lift the box remain the most common
+failure.
 
 ## Reproducing
 
@@ -148,7 +164,8 @@ uv run python analyse.py runs/quick
 # pick_box
 uv run python check_pick_box.py
 uv run python pick_box.py --steps 10000 --save-every 2500 --out runs/pick_box/short
-uv run python pick_box.py --load runs/pick_box/short/step_7500.pt --episodes 20
+uv run python pick_box.py --steps 10000 --save-every 2500 --ema-decay 0.999 --cosine --out runs/pick_box/stable10k
+uv run python pick_box.py --load runs/pick_box/stable10k/step_7500.pt --episodes 20
 uv run --with imageio-ffmpeg python pick_box.py --load runs/pick_box/short/step_7500.pt --episodes 1 --video
 ```
 
